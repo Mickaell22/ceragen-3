@@ -14,6 +14,7 @@ from app.config import settings
 from app.db.session import engine
 from app.history import router as history_router
 from app.patients import router as patients_router
+from app.staff import router as staff_router
 from app.users import router as users_router
 
 logger = logging.getLogger(__name__)
@@ -33,6 +34,7 @@ app.include_router(users_router)
 app.include_router(catalogs_router)
 app.include_router(patients_router)
 app.include_router(history_router)
+app.include_router(staff_router)
 
 UNSAFE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 
@@ -79,6 +81,8 @@ CONSTRAINT_MESSAGES = {
     "patient_person_id_key": "Esa persona ya está registrada como paciente",
     "client_person_id_key": "Esa persona ya está registrada como cliente",
     "medical_history_recorded_on_check": "La fecha no puede ser futura",
+    "medical_staff_person_id_key": "Esa persona ya está registrada como personal médico",
+    "medical_staff_user_id_key": "Ese usuario ya está vinculado a otro miembro del personal",
 }
 
 
