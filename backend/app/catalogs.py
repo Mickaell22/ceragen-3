@@ -76,6 +76,7 @@ CATALOGS = (
         "clinic.disease",
         (NAME, CatalogField("disease_type_id", "Tipo", "ref", ref="disease-types")),
     ),
+    Catalog("staff-types", "Tipos de personal", "clinic.medical_staff_type", (NAME,)),
     Catalog(
         "allergies",
         "Alergias",

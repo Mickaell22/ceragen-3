@@ -10,6 +10,8 @@ import Catalog from './views/Catalog';
 import Patients from './views/Patients';
 import MedicalHistory from './views/MedicalHistory';
 import { historyLoader } from './history';
+import MedicalStaff from './views/MedicalStaff';
+import { staffLoader } from './staff';
 import { patientsLoader } from './patients';
 import { catalogLoader } from './catalogs';
 import { usersLoader } from './users';
@@ -26,6 +28,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'patients', loader: patientsLoader, element: <Patients />, errorElement: <ErrorPage /> },
+      { path: 'medical-staff', loader: staffLoader, element: <MedicalStaff />, errorElement: <ErrorPage /> },
       {
         path: 'medical-history',
         loader: historyLoader,

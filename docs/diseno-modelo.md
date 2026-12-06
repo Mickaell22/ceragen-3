@@ -294,7 +294,7 @@ Para tablas simples de una sola tabla. Un catálogo nuevo son tres pasos:
 - UX: los formularios largos no se cierran con Escape ni con un clic afuera
   (se perdía lo escrito); solo con Cancelar.
 
-- Pospuesto: `person_id` en `security.user` (llega con `core`).
+- Pospuesto: `person_id` en `security.user` (resuelto en el día 16 con `medical_staff.user_id`).
 
 ### Historial médico (día 15)
 
@@ -310,6 +310,21 @@ Para tablas simples de una sola tabla. Un catálogo nuevo son tres pasos:
 - La fecha de la entrada no puede ser futura (`CHECK`, 422 con mensaje).
 - La página guarda el paciente en la URL (`?patient=`): se enlaza desde la
   lista de pacientes.
+
+### Personal médico (día 16)
+
+- `clinic.medical_staff_type` es un catálogo más. `clinic.medical_staff` une
+  una persona (única), su tipo, un registro profesional opcional y, si entra
+  al sistema, su usuario (único: un usuario es una sola persona del personal).
+  Ese vínculo es el que usarán las citas para saber qué terapeuta está
+  conectado. Resuelve el pendiente de `person_id` en `security.user` sin tocar
+  la tabla de usuarios.
+- Solo un admin escribe (trigger `admin_only`, como los catálogos); cualquiera
+  con sesión lee, porque agendar lo necesita.
+- `ceragen_app` no tiene permisos sobre `security.user`. El listado sale de la
+  vista `clinic.medical_staff_list`, que corre con los permisos de su dueño y
+  expone solo el `username` del personal vinculado.
+- `PersonFields` (front) se comparte entre pacientes y personal.
 
 ## 6. Roles y permisos
 

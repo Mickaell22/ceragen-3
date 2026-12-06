@@ -116,6 +116,13 @@ def upsert_person(db: Connection, person: PersonIn) -> int:
     ).scalar_one()
 
 
+def update_person(db: Connection, person_id: int, person: PersonIn) -> None:
+    """Actualiza los datos de una persona. Cambiar la identificación es cambiar de persona: no se permite."""
+    data = person.model_dump(exclude={"identification_type", "identification"})
+    sets = ", ".join(f"{f} = :{f}" for f in data)
+    db.execute(text(f"UPDATE core.person SET {sets} WHERE id = :pid"), {**data, "pid": person_id})  # noqa: S608
+
+
 # Únicas tablas de relación que sync_links acepta: el SQL se arma con estos nombres, nunca con el request.
 LINK_TABLES = {"clinic.patient_allergy": "allergy_id", "clinic.patient_disease": "disease_id"}
 
@@ -224,10 +231,7 @@ def update_patient(patient_id: int, body: PatientUpdate, _: Auth, db: Db) -> Non
     ).scalar_one_or_none()
     if person_id is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "El paciente no existe")
-    # Cambiar la identificación de la persona es cambiar de persona: no se permite aquí.
-    data = body.person.model_dump(exclude={"identification_type", "identification"})
-    sets = ", ".join(f"{f} = :{f}" for f in data)
-    db.execute(text(f"UPDATE core.person SET {sets} WHERE id = :pid"), {**data, "pid": person_id})  # noqa: S608
+    update_person(db, person_id, body.person)
     save_links(db, patient_id, body)
 
 
